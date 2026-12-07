@@ -1,0 +1,103 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram name="Control Architecture" id="acc-arch-1">
+    <mxGraphModel dx="900" dy="640" grid="1" gridSize="10" guides="1" tooltips="1"
+        connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850"
+        pageHeight="600" math="1" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- dotted container: Robot i -->
+        <mxCell id="rbox" value="Robot i (identical, distributed)"
+            style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=1 3;strokeColor=#666666;fillColor=none;verticalAlign=top;fontStyle=1;fontSize=12;"
+            vertex="1" parent="1">
+          <mxGeometry x="30" y="120" width="660" height="250" as="geometry"/>
+        </mxCell>
+
+        <!-- demand field -->
+        <mxCell id="field" value="Endogenous demand field &#966;(x,t):&#10;logistic growth &#8722; treatment sinks (1)"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;"
+            vertex="1" parent="1">
+          <mxGeometry x="230" y="20" width="300" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- coverage pipeline -->
+        <mxCell id="vor" value="Voronoi cell V_i&#10;(Delaunay neighbors)"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;"
+            vertex="1" parent="1">
+          <mxGeometry x="50" y="150" width="160" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="cen" value="Weighted&#10;centroid c_i (6)"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;"
+            vertex="1" parent="1">
+          <mxGeometry x="280" y="150" width="150" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="law" value="Coverage law&#10;u_i = &#8722;k(p_i &#8722; c_i)"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;"
+            vertex="1" parent="1">
+          <mxGeometry x="500" y="150" width="170" height="70" as="geometry"/>
+        </mxCell>
+
+        <!-- supervisor + tank -->
+        <mxCell id="sup" value="Hybrid supervisor&#10;cov / go / ref / ret"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;"
+            vertex="1" parent="1">
+          <mxGeometry x="50" y="270" width="160" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="tank" value="Tank monitor &#8467;_i&#10;trigger &#8467;_i &#8804; &#8467;_i(low)"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;"
+            vertex="1" parent="1">
+          <mxGeometry x="280" y="270" width="150" height="70" as="geometry"/>
+        </mxCell>
+
+        <!-- depot -->
+        <mxCell id="depot" value="Depot dispatcher: bays &#8804; m&#772; (Asm. 2),&#10;departure dwell &#964;_D (Asm. 3)"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;"
+            vertex="1" parent="1">
+          <mxGeometry x="230" y="410" width="300" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- edges -->
+        <mxCell id="e_field_vor" value="&#966;"
+            style="endArrow=block;html=1;rounded=1;edgeStyle=orthogonalEdgeStyle;exitX=0.25;exitY=1;entryX=0.5;entryY=0;"
+            edge="1" parent="1" source="field" target="vor">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_vor_cen" style="endArrow=block;html=1;rounded=1;"
+            edge="1" parent="1" source="vor" target="cen">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_cen_law" style="endArrow=block;html=1;rounded=1;"
+            edge="1" parent="1" source="cen" target="law">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_law_field" value="f_i , p_i&#775;"
+            style="endArrow=block;html=1;rounded=1;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=0;entryX=0.85;entryY=1;"
+            edge="1" parent="1" source="law" target="field">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_sup_vor" value="q_i , A"
+            style="endArrow=block;html=1;rounded=1;exitX=0.5;exitY=0;entryX=0.5;entryY=1;"
+            edge="1" parent="1" source="sup" target="vor">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_law_tank" value="f_i"
+            style="endArrow=block;html=1;rounded=1;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=1;entryY=0.5;"
+            edge="1" parent="1" source="law" target="tank">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_tank_depot" value="refill request"
+            style="endArrow=block;html=1;rounded=1;dashed=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;"
+            edge="1" parent="1" source="tank" target="depot">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_depot_sup" value="grant, reset &#8467;_i&#8314; = &#8467;_i(max)"
+            style="endArrow=block;html=1;rounded=1;dashed=1;edgeStyle=orthogonalEdgeStyle;exitX=0;exitY=0.5;entryX=0.5;entryY=1;"
+            edge="1" parent="1" source="depot" target="sup">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
